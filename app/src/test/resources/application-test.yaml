@@ -11,3 +11,7 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: create-drop
+
+# the sample menu is demo data, and these tests build their own rows
+app:
+  seed-demo-data: false
