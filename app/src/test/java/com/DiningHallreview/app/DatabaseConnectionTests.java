@@ -30,10 +30,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * DB_HOST is set as an environment variable or found in app/.env.
  *
  * <p>ddl-auto is forced to "none" so this test only reads from the database
- * and never changes the schema.
+ * and never changes the schema. The sample menu seeder is switched off for the
+ * same reason: with no tables there is nothing for it to fill.
  */
 @SpringBootTest
-@TestPropertySource(properties = "spring.jpa.hibernate.ddl-auto=none")
+@TestPropertySource(properties = {
+		"spring.jpa.hibernate.ddl-auto=none",
+		"app.seed-demo-data=false"
+})
 @EnabledIf("databaseConfigured")
 class DatabaseConnectionTests {
 

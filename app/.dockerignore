@@ -2,3 +2,10 @@ build/
 .gradle/
 .env
 *.md
+build
+.gradle
+bin
+.env
+.env.*
+*.iml
+.idea
