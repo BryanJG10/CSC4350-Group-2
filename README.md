@@ -83,6 +83,8 @@ Vite is configured to bind to 127.0.0.1. Open the local URL printed in the termi
 <br>
 **to stop either server, go to its terminal and type [ Ctrl + C ]**
 
+Full local commands, the container build, and the hosting options are in `LOCAL-DEVELOPMENT.md`.
+
 ## Team Members
 *   Bryan Gilles
 *   Janiya Green 
