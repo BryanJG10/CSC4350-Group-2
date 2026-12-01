@@ -7,6 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 
 @Service
@@ -17,6 +20,9 @@ public class CatalogService {
     private final StationRepository stationRepository;
     private final MenuItemRepository menuItemRepository;
     private final ReviewRepository reviewRepository;
+
+    private static final ZoneId DINING_ZONE =
+            ZoneId.of("America/New_York");
 
     public CatalogService(
             DiningHallRepository diningHallRepository,
@@ -31,6 +37,8 @@ public class CatalogService {
     }
 
     public CatalogDto getCatalog() {
+
+        LocalDate today = LocalDate.now(DINING_ZONE);
 
         List<DiningHallDto> halls = diningHallRepository
                 .findAll()
@@ -56,28 +64,61 @@ public class CatalogService {
         List<MenuItemDto> items = menuItemRepository
                 .findAll()
                 .stream()
-                .map(item -> new MenuItemDto(
-                        item.getId().toString(),
-                        item.getStation().getId().toString(),
-                        item.getName(),
-                        "",
-                        null,
-                        null,
-                        null,
-                        null,
-                        item.getDietCategories()
-                                .stream()
-                                .map(category -> category.getName())
-                                .filter(name -> name != null)
-                                .toList(),
-                        item.getAllergens().isEmpty()
+                .map(item -> {
+
+                    // Temporary fixture for frontend integration.
+                    boolean testItem =
+                            "Patton - API Test".equals(
+                                item.getStation()
+                                    .getDiningHall()
+                                    .getName()
+                            )
+                            && "Grilled Chicken Sandwich".equals(
+                                item.getName()
+                            );
+
+                    return new MenuItemDto(
+                            item.getId().toString(),
+                            item.getStation().getId().toString(),
+                            item.getName(),
+
+                            testItem
+                                ? "Grilled chicken served on a toasted bun."
+                                : "",
+
+                            testItem ? "Lunch" : null,
+
+                            testItem ? today.toString() : null,
+
+                            testItem
+                                ? formatAvailability(
+                                    today,
+                                    item.getTimeAvailableStart()
+                                )
+                                : null,
+
+                            testItem
+                                ? formatAvailability(
+                                    today,
+                                    item.getTimeAvailableEnd()
+                                )
+                                : null,
+
+                            item.getDietCategories()
+                                    .stream()
+                                    .map(category -> category.getName())
+                                    .filter(name -> name != null)
+                                    .toList(),
+
+                            item.getAllergens().isEmpty()
                                 ? null
                                 : item.getAllergens()
                                     .stream()
                                     .map(allergen -> allergen.getName())
                                     .filter(name -> name != null)
                                     .toList()
-                ))
+                    );
+                })
                 .toList();
 
         List<ReviewDto> reviews = reviewRepository
@@ -106,5 +147,19 @@ public class CatalogService {
                 items,
                 reviews
         );
+    }
+
+    private String formatAvailability(
+            LocalDate date,
+            LocalTime time) {
+
+        if (time == null) {
+            return null;
+        }
+
+        return date.atTime(time)
+                .atZone(DINING_ZONE)
+                .toOffsetDateTime()
+                .toString();
     }
 }
