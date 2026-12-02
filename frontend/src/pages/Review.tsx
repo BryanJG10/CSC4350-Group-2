@@ -192,20 +192,11 @@ function ReviewForm({
             <div ref={feedbackRef} tabIndex={-1}>
               <Notice title="Review not submitted" error>
                 <p>{error.message}</p>
-                {error.status === 401 && service.mode === 'mock' && (
-                  <button type="button" onClick={() => setError(null)}>
-                    Restore demo session
-                  </button>
-                )}
               </Notice>
             </div>
           )}
           <div className="actions">
-            <button
-              className="primary"
-              type="submit"
-              disabled={busy || (error?.status === 401 && service.mode === 'mock')}
-            >
+            <button className="primary" type="submit" disabled={busy}>
               {busy ? 'Submitting…' : error && !ratingError ? 'Try again' : 'Submit review'}
             </button>
             {!busy && (

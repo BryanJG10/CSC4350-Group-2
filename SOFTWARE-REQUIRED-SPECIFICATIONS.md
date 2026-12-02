@@ -54,7 +54,13 @@ Features requiring unavailable external systems, such as verified meal-swipe tra
 
 ## System Features and Functional Requirements
 The following requirements are written as testable 'shall' statements. They describe what the system must do rather than prescribing implementation details, consistent with the distinction between functional and non-functional requirements
+
+Requirements that depend on student accounts, sign-in, or staff roles are deferred and are not implemented in this delivery. They are collected under Future work in `README.md`.
 ### Account and Authentication
+**Deferred.** Nothing in this section is implemented in the current delivery, and neither are the admin
+requirements in FR-32 to FR-38. Reviews are stored against seeded sample accounts, and there is no
+sign-in. The gap is listed under Future work in `README.md`.
+
 FR-01: The system shall allow a student to create or access an authorized account.
 
 FR-02: The system shall authenticate users before allowing account-specific actions.

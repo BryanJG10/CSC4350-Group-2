@@ -51,7 +51,7 @@ export default function App({ service }: { service: DiningService }) {
         ) : (
           <>
             <strong>HTTP mode · Integration pending</strong>
-            <span>API contracts and authentication require team confirmation.</span>
+            <span>API contracts require team confirmation.</span>
           </>
         )}
       </div>
@@ -119,7 +119,6 @@ export default function App({ service }: { service: DiningService }) {
                 ['normal', 'Normal'],
                 ['read-failure', 'Menu load failure'],
                 ['submit-failure', 'Review failure'],
-                ['session-expired', 'Expired session'],
                 ['rate-limited', 'Submission limit'],
               ].map(([scenario, name]) => (
                 <a

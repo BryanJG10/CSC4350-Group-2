@@ -205,8 +205,7 @@ Everything starting with `VITE_` ends up inside the JavaScript file. Never put s
 
 Not done yet. Three things are missing.
 
-First, no controller. The frontend expects `GET /catalog` and `POST /items/{itemId}/reviews`. It sends
-cookies, so sessions have to match.
+First, no controller. The frontend expects `GET /catalog` and `POST /items/{itemId}/reviews`.
 
 Second, no dev proxy. `/api` is a relative path, so the request hits the Vite server and 404s. Add a
 proxy in `frontend/vite.config.ts`:
@@ -219,8 +218,8 @@ server: {
 
 This assumes Spring owns the `/api` prefix. If it does not, add a `rewrite`.
 
-Third, no CORS. Calling port 8080 from port 5173 needs backend CORS config. The client sends credentials,
-so the config must name the exact origin. Browsers reject a wildcard. The proxy avoids the problem, so
+Third, no CORS. Calling port 8080 from port 5173 needs backend CORS config. Requests carry no
+credentials, so any origin is acceptable while developing. The proxy avoids the problem entirely, so
 start there.
 
 The router is `HashRouter`. URLs look like `/index.html#/items/chicken-bowl`. Static hosts do not need

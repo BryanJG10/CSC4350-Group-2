@@ -10,13 +10,13 @@ import jakarta.persistence.Table;
 /**
  * UserAccount.java
  *
- * A row from the shared User table. The class is not called User because
- * Spring Security has its own User type and the two would be confusing in the
- * auth code later.
+ * A row from the shared User table. The class is not called User because other
+ * libraries in the stack define their own User type, and two classes with the
+ * same name read badly side by side.
  *
- * The table has a first and last name rather than a display name, a plain
- * password column rather than a hash column name, and no role column at all,
- * so the auth plan's role and password hashing have nowhere to go yet.
+ * There is no sign-in. The table exists because a review has to point at an
+ * author, and the seeded sample reviews need somewhere to point. The password
+ * column is unused and holds a placeholder on those rows.
  */
 @Entity
 @Table(name = "\"User\"")
@@ -32,7 +32,7 @@ public class UserAccount {
     private String firstName;
     private String lastName;
 
-    // the column is just "password"; nothing hashes it yet
+    // unused until sign-in exists; seeded rows hold a placeholder
     private String password;
 
     public UserAccount() {
