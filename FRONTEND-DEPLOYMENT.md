@@ -4,6 +4,17 @@ This is the shipping plan for the React site. The backend has its own document i
 
 The group settled on Azure Static Web Apps, free tier, on 25 Nov. This document records how that gets built, what has to be true before it is wired to the API, and what is still blocked on repository rights.
 
+## Status: deployed
+
+Live at **https://calm-mud-0dcd02c0f.5.azurestaticapps.net**. It serves the build in mock mode, so it shows the sample menu and demo reviews and does not call the API yet.
+
+The name, region and tier below held up. Two things the plan did not mention:
+
+- `Microsoft.Web` was not registered on the subscription, so `az staticwebapp create` failed with `MissingSubscriptionRegistration` until `az provider register --namespace Microsoft.Web` finished. This is one-time per subscription, not per app.
+- The Static Web Apps CLI needs `--no-use-keychain` on this machine, because its optional `keytar` dependency does not build. Without the flag the CLI warns and carries on, but the deploy is not reliably repeatable.
+
+Verified after deploying, rather than assumed: the host returns 200 with the page title, the bundle and stylesheet both return 200, the bundle contains the real fixtures and routes, and an unknown path returns 404, which is what hash routing wants.
+
 ## What is being deployed
 
 The frontend is a Vite and React single-page app. `pnpm build` type-checks and writes the bundle to `frontend/dist`. Routing is hash-based through `HashRouter`, so the browser never asks the host for a deep path. Everything after the `#` stays on the client, which removes the usual single-page rewrite problem before it starts.
@@ -26,7 +37,7 @@ Either the backend grows a catalog endpoint and a review write under the paths t
 
 ## The resource
 
-One Static Web App on the free tier in East US 2, named `dining-web`. It produces a generated hostname under `azurestaticapps.net`. No API location is configured, because the API is the Container App, and the platform's own `/api` slot stays unused. No Functions, no database, nothing else that can bill.
+One Static Web App on the free tier in East US 2, named `dining-web`, at `calm-mud-0dcd02c0f.5.azurestaticapps.net`. No API location is configured, because the API is the Container App, and the platform's own `/api` slot stays unused. No Functions, no database, nothing else that can bill.
 
 ## Build settings
 
@@ -45,7 +56,16 @@ Even with hash routing, add `staticwebapp.config.json` to the frontend root. It 
 
 There are two routes, and the first one works today.
 
-**From this laptop.** Create the app once with `az staticwebapp create`, read the deployment token with `az staticwebapp secrets list`, then run the Static Web Apps CLI against `frontend/dist`. The token lives in the shell for the length of the command and is never committed. This needs no repository admin rights, which is why it is the path for the semester.
+**From this laptop, and this is the route that was used.** Create the app once with `az staticwebapp create`, read the deployment token with `az staticwebapp secrets list`, then run the Static Web Apps CLI against `frontend/dist`:
+
+```bash
+cd frontend
+pnpm build
+az staticwebapp secrets list -n dining-web -g dining-rg --query properties.apiKey -o tsv   # into $TOKEN
+swa deploy ./dist --env production --no-use-keychain --deployment-token $TOKEN
+```
+
+The token lives in the shell for the length of the command and is never committed. This needs no repository admin rights, which is why it is the path for the semester.
 
 **From GitHub Actions, later.** The standard action needs `AZURE_STATIC_WEB_APPS_API_TOKEN` stored as a repository secret. Only the repository owner can add it. Once it exists, a push to `main` builds and deploys without a laptop involved. The workflow would set `app_location` to `frontend`, `output_location` to `dist`, and either let the action run the build or set `skip_app_build` and hand it a prebuilt folder.
 
@@ -71,6 +91,5 @@ The free tier, with no Functions, no custom domain, and no add-ons. The only way
 
 ## Open decisions
 
-- The app name and region, if East US 2 is not preferred.
 - Whether deploys stay on the laptop for the semester or move to Actions once the owner adds the token.
 - Whether the backend moves to match the service paths, or the service moves to match the backend. This one blocks the first useful deployment.

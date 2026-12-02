@@ -10,6 +10,10 @@ mobile layout (21).
 > Reviews you post are kept in memory and disappear on refresh. A banner at the top of every page
 > says "Sample data · Mock mode" so nobody mistakes the demo for live data.
 
+The site is deployed to Azure Static Web Apps in mock mode:
+**https://calm-mud-0dcd02c0f.5.azurestaticapps.net**. Redeploying it, and the switch to the real API,
+are covered in `FRONTEND-DEPLOYMENT.md`.
+
 ## Run it
 Requires Node.js 22.12+ and pnpm 10 (`npm install -g pnpm@10`). Verified with Node 26.13.0 and pnpm 10.34.9.
 
