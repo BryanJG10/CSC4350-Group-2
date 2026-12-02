@@ -6,8 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 /**
  * UserRepository.java
  *
- * Accounts, used now to give seeded reviews an author. Login will add an email
- * lookup here when it lands.
+ * Accounts, used to give seeded reviews an author. There is no sign-in, so
+ * there is no lookup by email yet.
  */
 public interface UserRepository extends JpaRepository<UserAccount, Integer> {
 }

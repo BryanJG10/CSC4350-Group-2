@@ -12,12 +12,20 @@ Dining Hall Review is a web application built for Georgia State University's Pan
 
 *   **Review history and trends over the semester**: gives PantherDining a structured, ongoing feedback signal that is far more actionable than the static Nutrislice menu. 
 
-*   **User accounts tied to reviews**: prevents spam/duplicate reviews and lets the system weight or verify reviews (e.g., one review per student per visit). 
+*   **User accounts tied to reviews**: prevents spam/duplicate reviews and lets the system weight or verify reviews (e.g., one review per student per visit). **Not built yet, see Future work.**
+
+
+## Future work
+Specified, but not built in this delivery. Listed here so the gap is visible instead of implied.
+
+*   **Accounts and sign-in** (FR-01 to FR-04): student accounts, authentication, profile editing, and Student/Admin roles. Reviews are credited to seeded sample authors.
+*   **Admin and moderation** (FR-32 to FR-38): menu management, review moderation, and staff analytics.
+*   **Saved items and Heads-Up notifications**: the database already carries three `Favorite*` tables, and nothing uses them.
 
 ## System Architecture
 The Dining Hall Review App follows a three-tier web architecture
 **Frontend -> Backend -> Database**
-The frontend handles the user interface and sends requests to the backend. The backend handles business logic, authentication, reviews, search/filtering, saved items, Heads-Up notifications, and communication with the database. The PostgreSQL database stores users, dining halls, stations, menu items, reviews, ratings, dietary/allergen tags, saved items, and notifications. Each dining hall's weekly schedule is stored as JSON, using a structure defined by the application. Each menu item also has separate availability start and end time columns, which the application uses to determine when an item is scheduled to be available. Doppler provides each team member with the database credentials needed to connect to the shared development database; credentials are supplied to the backend as environment variables and are not committed to Git.
+The frontend handles the user interface and sends requests to the backend. The backend handles business logic, reviews, search/filtering, and communication with the database. The PostgreSQL database stores users, dining halls, stations, menu items, reviews, ratings, dietary/allergen tags, saved items, and notifications. Each dining hall's weekly schedule is stored as JSON, using a structure defined by the application. Each menu item also has separate availability start and end time columns, which the application uses to determine when an item is scheduled to be available. Doppler provides each team member with the database credentials needed to connect to the shared development database; credentials are supplied to the backend as environment variables and are not committed to Git.
 
 ## Technology Stack
 *   **Language(s)**: Java, Javascript/Typescript, HTML, CSS, PostgreSQL

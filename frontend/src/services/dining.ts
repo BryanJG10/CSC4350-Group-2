@@ -16,7 +16,7 @@ export interface DiningService {
   getCatalog(signal?: AbortSignal): Promise<Catalog>
   submitReview(itemId: string, draft: ReviewDraft): Promise<Review>
 }
-export type Scenario = 'normal' | 'read-failure' | 'submit-failure' | 'session-expired' | 'rate-limited'
+export type Scenario = 'normal' | 'read-failure' | 'submit-failure' | 'rate-limited'
 
 /** A fresh instance owns its fixtures. No randomness, network, or persistent reviews. */
 export function createMockService({
@@ -45,8 +45,6 @@ export function createMockService({
       const validated = draftSchema.parse(draft)
       if (failSubmit) {
         failSubmit = false
-        if (scenario === 'session-expired')
-          throw new ServiceError('Session expired. Your draft is kept. Restore the demo session, then try again.', 401)
         if (scenario === 'rate-limited')
           throw new ServiceError('Submission limited. Your draft is kept. Try again when the limit resets.', 429)
         throw new ServiceError('Review could not be submitted. Your draft is kept. Try again.')
@@ -71,7 +69,6 @@ export function createHttpService(baseUrl: string, request: typeof fetch = fetch
     let response: Response
     try {
       response = await request(`${baseUrl.replace(/\/$/, '')}${path}`, {
-        credentials: 'include',
         ...init,
         signal: init?.signal ?? AbortSignal.timeout(15000),
       })
@@ -81,7 +78,6 @@ export function createHttpService(baseUrl: string, request: typeof fetch = fetch
     }
     if (!response.ok) {
       const messages: Record<number, string> = {
-        401: 'Session expired. Your draft is kept. Sign in through the team authentication flow before retrying.',
         403: 'You do not have permission for this action. Your draft is kept.',
         404: 'This item was not found. Return to dining halls.',
         409: 'A review already exists for this visit. Your draft is kept.',
@@ -126,6 +122,6 @@ export function configuredService(): DiningService {
   if (mode === 'http') return createHttpService(import.meta.env.VITE_API_BASE_URL || '/api')
   if (mode !== 'mock') throw new Error('VITE_DATA_MODE must be mock or http.')
   const scenario = new URLSearchParams(window.location.search).get('scenario')
-  const supported: Scenario[] = ['normal', 'read-failure', 'submit-failure', 'session-expired', 'rate-limited']
+  const supported: Scenario[] = ['normal', 'read-failure', 'submit-failure', 'rate-limited']
   return createMockService({ scenario: supported.includes(scenario as Scenario) ? (scenario as Scenario) : 'normal' })
 }

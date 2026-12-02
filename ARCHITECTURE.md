@@ -4,7 +4,7 @@ The recommended architecture is a three-tier web architecture: presentation laye
 | **Layer/Technology** | **Choice** | **Reason** |
 |----------------------|------------|------------|
 | Frontend | React + JavaScript/TypeScript + HTML/CSS + Vite | Build the responsive GUI, navigation, search/filter controls, review forms, saved-item screens, and staff dashboard. |
-| Backend | Java + Spring Boot + Spring MVC | Implement authentication/authorization, review rules, filtering, aggregation, saved items, heads-up logic, and admin functions. |
+| Backend | Java + Spring Boot + Spring MVC | Implement review rules, filtering, aggregation, and the REST API. Accounts, admin functions, saved items and Heads-Up logic are deferred to future work. |
 | Database | PostgresSQL | Store normalized relational data for users, halls, stations, items, reviews, tags, saved items, availability, and notification events. |
 | Data Access | Spring Data JPA / Hibernate | Map Java domain objects to relational tables and reduce repetitive database-access code |
 | Frontend Testing | Vitest, Testing Library, Playwright | Test frontend components and browser workflows. |
@@ -17,7 +17,7 @@ The recommended architecture is a three-tier web architecture: presentation laye
 ### Flow
 Student/Staff browser -> React/Vite frontend -> Spring Boot REST API -> PostgreSQL database
 
-Spring Boot applies authorization and business rules before reading or modifying database records.
+Spring Boot applies business rules before reading or modifying database records.
 
 Each dining hall's weekly schedule is stored as JSON in PostgreSQL. The application defines the JSON structure and interprets it. Each menu item has its own availability start and end time fields. The application evaluates the item-level time window in the context of the dining hall's weekly schedule when displaying availability and processing Heads-Up subscriptions.
 

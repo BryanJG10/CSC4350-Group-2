@@ -20,7 +20,7 @@ describe('asynchronous mock service', () => {
   })
 })
 describe('proposed HTTP adapter', () => {
-  it('uses the same contract with cookie credentials and a JSON review body', async () => {
+  it('sends a JSON review body to the configured base URL', async () => {
     const response = {
       ...draft,
       id: 'r10',
@@ -37,7 +37,7 @@ describe('proposed HTTP adapter', () => {
     expect(await service.submitReview('chicken-bowl', draft)).toEqual(response)
     expect(request).toHaveBeenLastCalledWith(
       '/api/items/chicken-bowl/reviews',
-      expect.objectContaining({ method: 'POST', credentials: 'include', body: JSON.stringify(draft) }),
+      expect.objectContaining({ method: 'POST', body: JSON.stringify(draft) }),
     )
   })
   it.each([401, 403, 404, 409, 429, 500])('reports HTTP %s without claiming success', async status => {

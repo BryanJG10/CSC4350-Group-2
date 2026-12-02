@@ -35,7 +35,6 @@ Open the footer's **Demo scenarios** menu, or add `?scenario=` before the `#`:
 |---- | -------- |
 | `/?scenario=read-failure#/` | First menu load fails → "Try again" recovers |
 | `/?scenario=submit-failure#/items/chicken-bowl/review`  | First review submit fails; draft is kept; retry succeeds |
-| `/?scenario=session-expired#/items/chicken-bowl/review` | Submit returns 401; draft is kept |
 | `/?scenario=rate-limited#/items/chicken-bowl/review`    | Submit returns 429; draft is kept |
 
 Fixtures deliberately include rated and unrated items, an unscheduled item, an item with unknown

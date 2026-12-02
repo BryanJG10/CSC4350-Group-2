@@ -14,7 +14,7 @@ Neither value is a secret. Every `VITE_*` variable ships to the browser, so a cr
 
 ## Why Static Web Apps
 
-The free tier costs nothing and needs no card. It includes 100 GB of bandwidth and 0.5 GB of storage per month, which is far past anything this project will use. It also has built-in authentication, but that only covers routes served by Static Web Apps, not the external Container App, so it does not solve the API problem. The auth plan handles that separately.
+The free tier costs nothing and needs no card. It includes 100 GB of bandwidth and 0.5 GB of storage per month, which is far past anything this project will use. It also has built-in authentication, but that would only cover routes served by Static Web Apps, not the external Container App. Authentication is deferred, so it is not a factor here.
 
 GitHub Pages was the other free option, and it also needs no secret. The problem is that enabling Pages requires repository admin rights, and this machine is a collaborator. Static Web Apps can be created and deployed from this laptop with the Azure account we hold, which is what decides the choice for now.
 
@@ -22,7 +22,7 @@ GitHub Pages was the other free option, and it also needs no secret. The problem
 
 Wiring the site to the API will fail today, and hosting is not the reason. The HTTP service calls `GET /catalog` and `POST /items/{id}/reviews` on the configured base URL. The backend serves `GET /api/dining-halls` and nothing else. One side has to move.
 
-Either the backend grows a catalog endpoint and a review write under the paths the service expects, with `/api` remaining the base path, or the service changes to match the controller. This is the same decision as the review write in the auth plan and should be made once, not twice. Deploying before it is settled produces a page that loads and then cannot fetch anything.
+Either the backend grows a catalog endpoint and a review write under the paths the service expects, with `/api` remaining the base path, or the service changes to match the controller. Decide it once, because both the read and the write depend on the answer. Deploying before it is settled produces a page that loads and then cannot fetch anything.
 
 ## The resource
 
@@ -51,7 +51,7 @@ There are two routes, and the first one works today.
 
 ## CORS
 
-The site and the API are different origins, so the API has to allow the site explicitly. Once the security work lands, `*` is not acceptable, and the allowlist should name the Static Web Apps hostname plus the local Vite origins used in development. The plan is a single environment-driven list, `APP_CORS_ORIGINS`, read at startup. After tokens replace cookies, the allowed header set includes `Authorization`, and credentials can stay off.
+The site and the API are different origins, so the API has to allow the site explicitly. The allowlist should name the Static Web Apps hostname plus the local Vite origins used in development, configured as a single environment-driven list, `APP_CORS_ORIGINS`, read at startup. Requests carry no credentials, so the allowed header set is just `Content-Type` and a wildcard origin would technically work today.
 
 ## Verification
 
