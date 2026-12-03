@@ -4,8 +4,8 @@ The recommended architecture is a three-tier web architecture: presentation laye
 | **Layer/Technology** | **Choice** | **Reason** |
 |----------------------|------------|------------|
 | Frontend | React + JavaScript/TypeScript + HTML/CSS + Vite | Build the responsive GUI, navigation, search/filter controls, review forms, saved-item screens, and staff dashboard. |
-| Backend | Java + Spring Boot + Spring MVC | Implement authentication/authorization, review rules, filtering, aggregation, saved items, heads-up logic, and admin functions. |
-| Database | PostgresSQL | Store normalized relational data for users, halls, stations, items, reviews, tags, saved items, availability, and notification events. |
+| Backend | Java + Spring Boot + Spring MVC | review rules, filtering, aggregation. |
+| Database | PostgresSQL | Store normalized relational data for halls, stations, items, reviews, tags, saved items, availability. |
 | Data Access | Spring Data JPA / Hibernate | Map Java domain objects to relational tables and reduce repetitive database-access code |
 | Frontend Testing | Vitest, Testing Library, Playwright | Test frontend components and browser workflows. |
 | Backend Testing | JUnit + Spring Boot Test with H2 | Test business rules, API endpoints, integration behavior, and critical UI workflows. Run backend tests against an in-memory H2 database configured in PostgreSQL compatibility mode, without touching shared PostgreSQL instance. |
@@ -13,15 +13,12 @@ The recommended architecture is a three-tier web architecture: presentation laye
 | Deployment/Cloud | Container image for the backend, static hosting for the frontend, managed PostgreSQL | One image runs the Spring Boot jar. The built React files are served as static files. The database stays managed. The provider can change without changing the app. |
 | Secrets | Doppler | Supply shared development database credentials to authorized team members without committing credentials. |
 | Deployment/Cloud | Cloud-hosted application and managed PostgresSQL instance | Provide a shared environment for the team and final demonstration, exact provider can be selected based on course constraints. |
-| Notifications | Email or browser notification provider | Deliver heads-up alerts, provider choice depends on available project infrastructure. |
 ### Flow
 Student/Staff browser -> React/Vite frontend -> Spring Boot REST API -> PostgreSQL database
 
 Spring Boot applies authorization and business rules before reading or modifying database records.
 
 Each dining hall's weekly schedule is stored as JSON in PostgreSQL. The application defines the JSON structure and interprets it. Each menu item has its own availability start and end time fields. The application evaluates the item-level time window in the context of the dining hall's weekly schedule when displaying availability and processing Heads-Up subscriptions.
-
-Heads-up scheduler/service checks scheduled menu availability against active subscriptions and sends notifications through the selected notification service.
 
 Doppler injects the database environment variables into the backend process for authorized team members. Secret values are not stored in Git or hard-coded in application configuration.
 
