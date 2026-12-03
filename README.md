@@ -12,19 +12,16 @@ Dining Hall Review is a web application built for Georgia State University's Pan
 
 *   **Review history and trends over the semester**: gives PantherDining a structured, ongoing feedback signal that is far more actionable than the static Nutrislice menu. 
 
-*   **User accounts tied to reviews**: prevents spam/duplicate reviews and lets the system weight or verify reviews (e.g., one review per student per visit). 
-
 ## System Architecture
 The Dining Hall Review App follows a three-tier web architecture
 **Frontend -> Backend -> Database**
-The frontend handles the user interface and sends requests to the backend. The backend handles business logic, authentication, reviews, search/filtering, saved items, Heads-Up notifications, and communication with the database. The PostgreSQL database stores users, dining halls, stations, menu items, reviews, ratings, dietary/allergen tags, saved items, and notifications. Each dining hall's weekly schedule is stored as JSON, using a structure defined by the application. Each menu item also has separate availability start and end time columns, which the application uses to determine when an item is scheduled to be available. Doppler provides each team member with the database credentials needed to connect to the shared development database; credentials are supplied to the backend as environment variables and are not committed to Git.
+The frontend handles the user interface and sends requests to the backend. The backend handles business logic, authentication, reviews, search/filtering, saved items, Heads-Up notifications, and communication with the database. The PostgreSQL database stores users, dining halls, stations, menu items, reviews, ratings, dietary/and allergen tags. Each dining hall's weekly schedule is stored as JSON, using a structure defined by the application. Each menu item also has separate availability start and end time columns, which the application uses to determine when an item is scheduled to be available. Doppler provides each team member with the database credentials needed to connect to the shared development database; credentials are supplied to the backend as environment variables and are not committed to Git.
 
 ## Technology Stack
 *   **Language(s)**: Java, Javascript/Typescript, HTML, CSS, PostgreSQL
 *   **Frontend**: React + JavaScript/TypeScript + HTML/CSS + Vite
 *   **Backend**: Java + Spring Boot + Spring MVC / Rest API + Gradle wrapper
 *   **Cloud/Deployment**: Cloud-hosted Spring Boot backend + PostgreSQL
-*   **Notifications**: Email/browser notification service for the Heads-Up feature
 *   **Frontend Tests**: Vitest + Testing Library + Playwright
 *   **Backend Tests**: Spring Dara JPA / Hibernate
 *   **Database Connection**: Spring Dara JPA / Hibernate
